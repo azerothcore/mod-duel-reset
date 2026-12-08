@@ -24,21 +24,6 @@
 #include "SpellHistory.h"
 #include "SpellMgr.h"
 #include "TemporarySummon.h"
-#include <type_traits>
-
-namespace
-{
-    // Cooldowns are keyed by spell id, or by SpellCooldownKey (spell + item)
-    // on cores that track item cooldowns per item entry
-    template<typename Key>
-    uint32 GetCooldownSpellId(Key const& key)
-    {
-        if constexpr (std::is_integral_v<Key>)
-            return key;
-        else
-            return key.SpellId;
-    }
-}
 
 DuelReset* DuelReset::instance()
 {
@@ -55,7 +40,7 @@ std::vector<uint32> DuelReset::ResetSpellCooldowns(Player* player,
     player->GetSpellHistory()->ResetCooldowns([&](SpellHistory::CooldownStorageType::iterator itr) -> bool
     {
         SpellInfo const* spellInfo = sSpellMgr->GetSpellInfo(
-            GetCooldownSpellId(itr->first));
+            itr->second.SpellId);
         if (!spellInfo || itr->second.OnHold || itr->second.CooldownEnd <= now)
             return false;
 
@@ -78,7 +63,7 @@ std::vector<uint32> DuelReset::ResetSpellCooldowns(Player* player,
             && (onStartDuel ? (categoryCooldown - remainingCooldown) > m_cooldownAge * IN_MILLISECONDS : true)
             )
         {
-            resetSpellIds.push_back(GetCooldownSpellId(itr->first));
+            resetSpellIds.push_back(itr->second.SpellId);
             return true;
         }
 
