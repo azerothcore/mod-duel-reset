@@ -39,7 +39,8 @@ std::vector<uint32> DuelReset::ResetSpellCooldowns(Player* player,
 
     player->GetSpellHistory()->ResetCooldowns([&](SpellHistory::CooldownStorageType::iterator itr) -> bool
     {
-        SpellInfo const* spellInfo = sSpellMgr->GetSpellInfo(itr->first);
+        SpellInfo const* spellInfo = sSpellMgr->GetSpellInfo(
+            itr->second.SpellId);
         if (!spellInfo || itr->second.OnHold || itr->second.CooldownEnd <= now)
             return false;
 
@@ -62,7 +63,7 @@ std::vector<uint32> DuelReset::ResetSpellCooldowns(Player* player,
             && (onStartDuel ? (categoryCooldown - remainingCooldown) > m_cooldownAge * IN_MILLISECONDS : true)
             )
         {
-            resetSpellIds.push_back(itr->first);
+            resetSpellIds.push_back(itr->second.SpellId);
             return true;
         }
 
