@@ -39,7 +39,7 @@ std::vector<uint32> DuelReset::ResetSpellCooldowns(Player* player,
 
     player->GetSpellHistory()->ResetCooldowns([&](SpellHistory::CooldownStorageType::iterator itr) -> bool
     {
-        SpellInfo const* spellInfo = sSpellMgr->GetSpellInfo(itr->first);
+        SpellInfo const* spellInfo = sSpellMgr->GetSpellInfo(itr->first.SpellId);
         if (!spellInfo || itr->second.OnHold || itr->second.CooldownEnd <= now)
             return false;
 
