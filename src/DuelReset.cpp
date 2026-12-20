@@ -62,7 +62,7 @@ std::vector<uint32> DuelReset::ResetSpellCooldowns(Player* player,
             && (onStartDuel ? (categoryCooldown - remainingCooldown) > m_cooldownAge * IN_MILLISECONDS : true)
             )
         {
-            resetSpellIds.push_back(itr->first);
+            resetSpellIds.push_back(itr->first.SpellId);
             return true;
         }
 
