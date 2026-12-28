@@ -22,6 +22,7 @@
 #include "MapDefines.h"
 #include "Pet.h"
 #include "SpellHistory.h"
+#include "SpellInfo.h"
 #include "SpellMgr.h"
 #include "TemporarySummon.h"
 
